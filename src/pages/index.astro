@@ -1,165 +1,197 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import { Icon } from "astro-icon/components";
-import TypewriterText from "../components/TypewriterText.jsx";
-import ToggleTheme from "../components/ToggleTheme.jsx";
+import Icon from "../components/Icon.astro";
+import Pixel from "../components/Pixel.astro";
 
 const links = [
-  {
-    name: "X2Post 创造者社区",
-    url: "https://x2post.com",
-    icon: "terminal",
-    highlight: true,
-  },
-  {
-    name: "主站",
-    url: "https://www.moatkon.com/",
-    icon: "terminal",
-  },
-  {
-    name: "Blog",
-    url: "https://blog.moatkon.com/",
-    icon: "terminal",
-  },
-  {
-    name: "简历",
-    url: "https://resume.moatkon.com/",
-    icon: "terminal",
-  },
-  {
-    name: "订阅管理",
-    url: "https://subs.moatkon.com/",
-    icon: "github",
-  },
-  {
-    name: "GitHub",
-    url: "https://github.com/moatkon",
-    icon: "github",
-  },
-  // {
-  //   name: "LinkedIn",
-  //   url: "https://www.linkedin.com/in/jperez0/",
-  //   icon: "linkedin",
-  // },
-  // {
-  //   name: "",
-  //   url: "https://x.com/moatkon",
-  //   icon: "twitter",
-  // },
-  // {
-  //   name: "Instagram",
-  //   url: "https://www.instagram.com/moatkon/",
-  //   icon: "instagram",
-  // },
-  // https://www.facebook.com/moat.kon/
-  // {
-  //   name: "My Gumroad Store",
-  //   url: "https://jorgeperez.gumroad.com/",
-  //   icon: "gumroad",
-  // },
-];
-
-
-const supports = [
-  {
-    name: "Ko-fi ☕️",
-    url: "https://ko-fi.com/moatkon",
-    icon: "terminal",
-  }
-];
+  { name: "X2Post", url: "https://x2post.com", icon: "rocket", description: "分享作品，结识同好" },
+  { name: "个人主站", url: "https://www.moatkon.com/", icon: "home", description: "了解我的经历与兴趣" },
+  { name: "博客", url: "https://blog.moatkon.com/", icon: "book", description: "技术笔记与生活随想" },
+  { name: "GitHub", url: "https://github.com/moatkon", icon: "github", description: "浏览我的开源项目" },
+  { name: "订阅管理", url: "https://subs.moatkon.com/", icon: "calendar", description: "查看开销与续费日期" },
+  { name: "Ko-fi", url: "https://ko-fi.com/moatkon", icon: "coffee", description: "请我喝杯咖啡" },
+] as const;
+const email = "moatkon@gmail.com";
+const wechat = "moatkon";
+const url = new URL("/", Astro.site).href;
 ---
-
 <Layout>
-  <main
-    class="mt-4 md:mt-8 mx-auto w-full max-w-xl text-center"
-  >
-    <div class="text-end">
-      <ToggleTheme client:load />
-    </div>
-
-    <!-- Profile Image -->
-    <img
-      src="/portrait.svg"
-      alt="Profile Picture"
-      class="w-28 h-28 md:w-32 md:h-32 rounded-full mx-auto mb-4 object-cover shadow ring-0 ring-zinc-400 dark:ring-zinc-700"
-    />
-
-    <!-- Header / Name -->
-    <div class="flex items-center justify-center mb-1.5">
-      <h1 class="text-2xl font-bold text-zinc-900 dark:text-white tracking-tight">Moatkon</h1>
-        <!-- <div class="ml-1.5 mt-1.5">
-          <img class="w-4 h-4" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHZpZXdCb3g9IjAgMCAxNiAxNiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik04LjUyNDcgMTUuMTIzNEM4LjIwMyAxNC45MjUxIDcuNzk3IDE0LjkyNTEgNy40NzUzIDE1LjEyMzRMNy4xNDg3MyAxNS4zMjQ3QzYuNjk0MiAxNS42MDQ4IDYuMDk5NzQgMTUuNDc4NSA1Ljc5ODQ1IDE1LjAzNzdMNS41ODE5OSAxNC43MjFDNS4zNjg3NSAxNC40MDkgNC45OTc4NSAxNC4yNDM4IDQuNjIzMzIgMTQuMjk0MUw0LjI0MzExIDE0LjM0NTJDMy43MTM5MiAxNC40MTYyIDMuMjIyMjYgMTQuMDU5IDMuMTI2MzEgMTMuNTMzOEwzLjA1NzM3IDEzLjE1NjRDMi45ODk0NyAxMi43ODQ3IDIuNzE3OCAxMi40ODMgMi4zNTUxOSAxMi4zNzY2TDEuOTg3MDkgMTIuMjY4NkMxLjQ3NDc1IDEyLjExODIgMS4xNzA4OCAxMS41OTE5IDEuMjk2ODcgMTEuMDczMUwxLjM4NzM4IDEwLjcwMDNDMS40NzY1NSAxMC4zMzMgMS4zNTEwOSA5Ljk0NjkyIDEuMDYzMSA5LjcwMjI0TDAuNzcwNzU3IDkuNDUzODVDMC4zNjM4NTIgOS4xMDgxMyAwLjMwMDMyNyA4LjUwMzczIDAuNjI2NDYyIDguMDgwOTZMMC44NjA3NzcgNy43NzcyMkMxLjA5MTYgNy40NzgwMSAxLjEzNDA0IDcuMDc0MjQgMC45NzA0NjggNi43MzM1OEwwLjgwNDQyNCA2LjM4Nzc2QzAuNTczMzE0IDUuOTA2NDMgMC43NjExMTQgNS4zMjg0NCAxLjIzMTAxIDUuMDc0ODhMMS41Njg2MSA0Ljg5MjdDMS45MDExNyA0LjcxMzI0IDIuMTA0MTcgNC4zNjE2NCAyLjA5MzMgMy45ODM5TDIuMDgyMjcgMy42MDA0NEMyLjA2NjkyIDMuMDY2NzIgMi40NzM1NyAyLjYxNTA5IDMuMDA1OTcgMi41NzQ1N0wzLjM4ODQ4IDIuNTQ1NDZDMy43NjUyOSAyLjUxNjc4IDQuMDkzNzUgMi4yNzgxNCA0LjIzNzQ2IDEuOTI4NjRMNC4zODMzNSAxLjU3Mzg1QzQuNTg2NCAxLjA4MDAyIDUuMTQxNiAwLjgzMjgzNiA1LjY0NDQ1IDEuMDEyMzdMNi4wMDU3MyAxLjE0MTM1QzYuMzYxNjMgMS4yNjg0MiA2Ljc1ODc1IDEuMTg0MDEgNy4wMzIxOSAwLjkyMzE3M0w3LjMwOTc4IDAuNjU4MzkxQzcuNjk2MTMgMC4yODk4NTIgOC4zMDM4NyAwLjI4OTg1MiA4LjY5MDIyIDAuNjU4MzkyTDguOTY3ODEgMC45MjMxNzNDOS4yNDEyNSAxLjE4NDAxIDkuNjM4MzcgMS4yNjg0MiA5Ljk5NDI3IDEuMTQxMzVMMTAuMzU1NSAxLjAxMjM3QzEwLjg1ODQgMC44MzI4MzYgMTEuNDEzNiAxLjA4MDAyIDExLjYxNjcgMS41NzM4NUwxMS43NjI1IDEuOTI4NjRDMTEuOTA2MyAyLjI3ODE0IDEyLjIzNDcgMi41MTY3OCAxMi42MTE1IDIuNTQ1NDZMMTIuOTk0IDIuNTc0NTdDMTMuNTI2NCAyLjYxNTA5IDEzLjkzMzEgMy4wNjY3MiAxMy45MTc3IDMuNjAwNDRMMTMuOTA2NyAzLjk4MzlDMTMuODk1OCA0LjM2MTY0IDE0LjA5ODggNC43MTMyNCAxNC40MzE0IDQuODkyN0wxNC43NjkgNS4wNzQ4OEMxNS4yMzg5IDUuMzI4NDQgMTUuNDI2NyA1LjkwNjQzIDE1LjE5NTYgNi4zODc3NkwxNS4wMjk1IDYuNzMzNThDMTQuODY2IDcuMDc0MjQgMTQuOTA4NCA3LjQ3ODAxIDE1LjEzOTIgNy43NzcyMkwxNS4zNzM1IDguMDgwOTZDMTUuNjk5NyA4LjUwMzczIDE1LjYzNjEgOS4xMDgxMyAxNS4yMjkyIDkuNDUzODVMMTQuOTM2OSA5LjcwMjI0QzE0LjY0ODkgOS45NDY5MiAxNC41MjM0IDEwLjMzMyAxNC42MTI2IDEwLjcwMDNMMTQuNzAzMSAxMS4wNzMxQzE0LjgyOTEgMTEuNTkxOSAxNC41MjUzIDEyLjExODIgMTQuMDEyOSAxMi4yNjg2TDEzLjY0NDggMTIuMzc2NkMxMy4yODIyIDEyLjQ4MyAxMy4wMTA1IDEyLjc4NDcgMTIuOTQyNiAxMy4xNTY0TDEyLjg3MzcgMTMuNTMzOEMxMi43Nzc3IDE0LjA1OSAxMi4yODYxIDE0LjQxNjIgMTEuNzU2OSAxNC4zNDUyTDExLjM3NjcgMTQuMjk0MUMxMS4wMDIxIDE0LjI0MzggMTAuNjMxMyAxNC40MDkgMTAuNDE4IDE0LjcyMUwxMC4yMDE1IDE1LjAzNzdDOS45MDAyNiAxNS40Nzg1IDkuMzA1OCAxNS42MDQ4IDguODUxMjcgMTUuMzI0N0w4LjUyNDcgMTUuMTIzNFoiIGZpbGw9IiMwMEI2RkYiLz4KPHBhdGggZD0iTTUuMDY5OTggNy41NjI2NUw3LjE5MTMgOS42ODM5N0wxMS40MzM5IDUuNDQxMzMiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIvPgo8L3N2Zz4K" alt="Verified profile" data-testid="verificationTick">
-        </div> -->
-    </div>
-
-    <div class="flex items-center justify-center mb-1.5">
-      <h2 class="text-xl text-zinc-900 dark:text-white tracking-tight">杨润康</h1>
-        <!-- <div class="ml-1.5 mt-1.5">
-          <img class="w-4 h-4" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHZpZXdCb3g9IjAgMCAxNiAxNiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik04LjUyNDcgMTUuMTIzNEM4LjIwMyAxNC45MjUxIDcuNzk3IDE0LjkyNTEgNy40NzUzIDE1LjEyMzRMNy4xNDg3MyAxNS4zMjQ3QzYuNjk0MiAxNS42MDQ4IDYuMDk5NzQgMTUuNDc4NSA1Ljc5ODQ1IDE1LjAzNzdMNS41ODE5OSAxNC43MjFDNS4zNjg3NSAxNC40MDkgNC45OTc4NSAxNC4yNDM4IDQuNjIzMzIgMTQuMjk0MUw0LjI0MzExIDE0LjM0NTJDMy43MTM5MiAxNC40MTYyIDMuMjIyMjYgMTQuMDU5IDMuMTI2MzEgMTMuNTMzOEwzLjA1NzM3IDEzLjE1NjRDMi45ODk0NyAxMi43ODQ3IDIuNzE3OCAxMi40ODMgMi4zNTUxOSAxMi4zNzY2TDEuOTg3MDkgMTIuMjY4NkMxLjQ3NDc1IDEyLjExODIgMS4xNzA4OCAxMS41OTE5IDEuMjk2ODcgMTEuMDczMUwxLjM4NzM4IDEwLjcwMDNDMS40NzY1NSAxMC4zMzMgMS4zNTEwOSA5Ljk0NjkyIDEuMDYzMSA5LjcwMjI0TDAuNzcwNzU3IDkuNDUzODVDMC4zNjM4NTIgOS4xMDgxMyAwLjMwMDMyNyA4LjUwMzczIDAuNjI2NDYyIDguMDgwOTZMMC44NjA3NzcgNy43NzcyMkMxLjA5MTYgNy40NzgwMSAxLjEzNDA0IDcuMDc0MjQgMC45NzA0NjggNi43MzM1OEwwLjgwNDQyNCA2LjM4Nzc2QzAuNTczMzE0IDUuOTA2NDMgMC43NjExMTQgNS4zMjg0NCAxLjIzMTAxIDUuMDc0ODhMMS41Njg2MSA0Ljg5MjdDMS45MDExNyA0LjcxMzI0IDIuMTA0MTcgNC4zNjE2NCAyLjA5MzMgMy45ODM5TDIuMDgyMjcgMy42MDA0NEMyLjA2NjkyIDMuMDY2NzIgMi40NzM1NyAyLjYxNTA5IDMuMDA1OTcgMi41NzQ1N0wzLjM4ODQ4IDIuNTQ1NDZDMy43NjUyOSAyLjUxNjc4IDQuMDkzNzUgMi4yNzgxNCA0LjIzNzQ2IDEuOTI4NjRMNC4zODMzNSAxLjU3Mzg1QzQuNTg2NCAxLjA4MDAyIDUuMTQxNiAwLjgzMjgzNiA1LjY0NDQ1IDEuMDEyMzdMNi4wMDU3MyAxLjE0MTM1QzYuMzYxNjMgMS4yNjg0MiA2Ljc1ODc1IDEuMTg0MDEgNy4wMzIxOSAwLjkyMzE3M0w3LjMwOTc4IDAuNjU4MzkxQzcuNjk2MTMgMC4yODk4NTIgOC4zMDM4NyAwLjI4OTg1MiA4LjY5MDIyIDAuNjU4MzkyTDguOTY3ODEgMC45MjMxNzNDOS4yNDEyNSAxLjE4NDAxIDkuNjM4MzcgMS4yNjg0MiA5Ljk5NDI3IDEuMTQxMzVMMTAuMzU1NSAxLjAxMjM3QzEwLjg1ODQgMC44MzI4MzYgMTEuNDEzNiAxLjA4MDAyIDExLjYxNjcgMS41NzM4NUwxMS43NjI1IDEuOTI4NjRDMTEuOTA2MyAyLjI3ODE0IDEyLjIzNDcgMi41MTY3OCAxMi42MTE1IDIuNTQ1NDZMMTIuOTk0IDIuNTc0NTdDMTMuNTI2NCAyLjYxNTA5IDEzLjkzMzEgMy4wNjY3MiAxMy45MTc3IDMuNjAwNDRMMTMuOTA2NyAzLjk4MzlDMTMuODk1OCA0LjM2MTY0IDE0LjA5ODggNC43MTMyNCAxNC40MzE0IDQuODkyN0wxNC43NjkgNS4wNzQ4OEMxNS4yMzg5IDUuMzI4NDQgMTUuNDI2NyA1LjkwNjQzIDE1LjE5NTYgNi4zODc3NkwxNS4wMjk1IDYuNzMzNThDMTQuODY2IDcuMDc0MjQgMTQuOTA4NCA3LjQ3ODAxIDE1LjEzOTIgNy43NzcyMkwxNS4zNzM1IDguMDgwOTZDMTUuNjk5NyA4LjUwMzczIDE1LjYzNjEgOS4xMDgxMyAxNS4yMjkyIDkuNDUzODVMMTQuOTM2OSA5LjcwMjI0QzE0LjY0ODkgOS45NDY5MiAxNC41MjM0IDEwLjMzMyAxNC42MTI2IDEwLjcwMDNMMTQuNzAzMSAxMS4wNzMxQzE0LjgyOTEgMTEuNTkxOSAxNC41MjUzIDEyLjExODIgMTQuMDEyOSAxMi4yNjg2TDEzLjY0NDggMTIuMzc2NkMxMy4yODIyIDEyLjQ4MyAxMy4wMTA1IDEyLjc4NDcgMTIuOTQyNiAxMy4xNTY0TDEyLjg3MzcgMTMuNTMzOEMxMi43Nzc3IDE0LjA1OSAxMi4yODYxIDE0LjQxNjIgMTEuNzU2OSAxNC4zNDUyTDExLjM3NjcgMTQuMjk0MUMxMS4wMDIxIDE0LjI0MzggMTAuNjMxMyAxNC40MDkgMTAuNDE4IDE0LjcyMUwxMC4yMDE1IDE1LjAzNzdDOS45MDAyNiAxNS40Nzg1IDkuMzA1OCAxNS42MDQ4IDguODUxMjcgMTUuMzI0N0w4LjUyNDcgMTUuMTIzNFoiIGZpbGw9IiMwMEI2RkYiLz4KPHBhdGggZD0iTTUuMDY5OTggNy41NjI2NUw3LjE5MTMgOS42ODM5N0wxMS40MzM5IDUuNDQxMzMiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIvPgo8L3N2Zz4K" alt="Verified profile" data-testid="verificationTick">
-        </div> -->
-    </div>
-    <!-- Typewriter subheader: hydrated on page load -->
-    <TypewriterText client:load />
-
-    <!-- Links -->
-    <div class="mt-6 flex flex-col gap-4">
-      {links.map((link) => (
-        <a
-          href={link.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          class={`text-base flex items-center justify-center gap-1 px-4 py-3.5 rounded-full font-medium shadow hover:shadow-md ${
-            link.highlight
-              ? "bg-teal-600 text-white ring-1 ring-teal-600 hover:bg-teal-700"
-              : "bg-white dark:bg-zinc-900 ring-1 ring-zinc-300 dark:ring-zinc-700 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-800 dark:text-white"
-          }`}
-        >
-          {link.highlight && (
-            <img
-              src="/x2post.svg"
-              alt="X2Post"
-              class="h-5 w-5 rounded"
-              width="20"
-              height="20"
-            />
-          )}
-          {/*<Icon name={link.icon} class="w-5 h-5" aria-label={link.name} />*/}
-          {link.name}
-        </a>
-      ))}
-    </div>
-
-    <!--联系方式-->
-    <h4 class="text-xl font-bold text-zinc-900 dark:text-white tracking-tight pt-6">联系方式</h4>
-    <div class="mt-6 flex flex-col gap-4">
-      <div class="text-base flex items-center justify-center gap-1 px-4 py-3.5 rounded-full bg-white shadow dark:bg-zinc-900  text-zinc-800 dark:text-white">
-        <p>邮箱: moatkon@gmail.com</p>        
+  <main>
+    <section class="hero" aria-labelledby="name">
+      <div class="sky" aria-hidden="true"></div>
+      <header class="wrap">
+        <div class="brand"><img src="/mark.svg" width="36" height="33" alt="" />Moatkon</div>
+        <div class="tools">
+          <span class="location"><Icon name="pin" size={17} />成都 <time id="time"></time></span>
+          <button class="circle" id="theme" title="切换昼夜模式" aria-label="夜间模式">
+            <Icon name="moon" /><Icon name="sun" />
+          </button>
+          <button class="circle" id="share" title="分享主页" aria-label="分享主页"><Icon name="share" /></button>
+        </div>
+      </header>
+      <div class="wrap intro">
+        <p class="hello"><Pixel name="wave" size={29} />你好，我是杨润康</p>
+        <h1 id="name">Moatkon<svg class="sparkle" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true">
+          <path d="M12 9h4v7h4v4h7v4h-7v4h-4v7h-4v-7H8v-4H1v-4h7v-4h4zM30 0h3v6h6v3h-6v6h-3V9h-6V6h6zM31 28h3v4h4v3h-4v4h-3v-4h-4v-3h4z"/>
+        </svg></h1>
+        <p class="role">资深软件工程师<span>·</span>独立开发者</p>
+        <p class="bio">10+ 年后端研发经验，<wbr /><span>专注高并发系统与 AI 应用。</span></p>
+        <div class="actions">
+          <a class="action primary" href="https://resume.moatkon.com/" target="_blank" rel="noopener noreferrer">
+            <Icon name="file" size={19} />查看简历<Icon name="arrow" size={15} />
+          </a>
+          <a class="action" href={`mailto:${email}`} id="contact"><Icon name="mail" size={19} />联系我</a>
+        </div>
       </div>
-      <div class="text-base flex items-center justify-center gap-1 px-4 py-3.5 rounded-full bg-white shadow dark:bg-zinc-900  text-zinc-800 dark:text-white">
-        <p>微信: moatkon</p>
+    </section>
+
+    <section class="wrap directory" aria-labelledby="links-heading">
+      <div class="bar">
+        <h2 id="links-heading">
+          <svg width="27" height="27" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
+            <path d="M10 0h6v2h2v6h-2v2h-2v2h-4v-2h3V8h2V3h-5v2H8v3H6V4h2V2h2zM8 18H2v-2H0v-6h2V8h2V6h4v2H5v2H3v5h5v-2h2v-3h2v4h-2v2H8zM6 10h2V8h2V6h2v2h-2v2H8v2H6z"/>
+          </svg>我的链接
+        </h2>
+        <div class="views" role="group" aria-label="链接布局">
+          <button data-layout="grid" title="网格视图" aria-label="网格视图"><Icon name="grid" size={17} /></button>
+          <button data-layout="list" title="列表视图" aria-label="列表视图"><Icon name="list" size={18} /></button>
+        </div>
       </div>
-      <!-- <img
-        src="/weichat.jpg"
-        alt="微信账号: moatkon"
-        class="mx-auto mb-4 object-cover shadow ring-0 ring-zinc-400 dark:ring-zinc-700 rounded-xl"
-      /> -->
-    </div>
-
-    <!--Support-->
-    <h4 class="text-xl font-bold text-zinc-900 dark:text-white tracking-tight pt-6">支持</h4>
-    <div class="mt-6 flex flex-col gap-4 mb-6">
-      {supports.map((support) => (
-        <a
-          href={support.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-base flex items-center justify-center gap-1 px-4 py-3.5 rounded-full bg-white dark:bg-zinc-900 ring-1 ring-zinc-300 dark:ring-zinc-700  hover:bg-zinc-200  dark:hover:bg-zinc-700 text-zinc-800 dark:text-white font-medium shadow hover:shadow-md"
-        >
-          {/*<Icon name={link.icon} class="w-5 h-5" aria-label={link.name} />*/}
-          {support.name}
-        </a>
-      ))}
-    </div>
-
+      <ul class="links">
+        {links.map(({ name, url, icon, description }) => (
+          <li>
+            <a class="card" href={url} target="_blank" rel="noopener noreferrer">
+              <Pixel name={icon} size={54} />
+              <div>
+                <h3>{name}{icon === "rocket" && <small>创造者社区</small>}</h3>
+                <p>{description}</p>
+              </div>
+              <Icon name="arrow" size={18} />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
   </main>
+  <footer class="wrap">
+    <span>© {new Date().getFullYear()} Moatkon <Pixel name="heart" size={16} /></span>
+    <div>
+      <a href={`mailto:${email}`}><Icon name="mail" size={17} />{email}</a>
+      <button data-copy={wechat} aria-label="复制微信号 moatkon"><Icon name="chat" size={19} />微信 {wechat}</button>
+    </div>
+  </footer>
+
+  <dialog aria-labelledby="dialog-title">
+    <div class="bar">
+      <h2 id="dialog-title"></h2>
+      <button class="circle" id="close" aria-label="关闭"><Icon name="close" /></button>
+    </div>
+    <div id="details">
+      <p>工作机会、产品合作，或是聊聊你的新点子。</p>
+      <div class="row">
+        <a href={`mailto:${email}`}><Icon name="mail" />{email}</a>
+        <button data-copy={email} aria-label="复制邮箱"><Icon name="copy" size={17} />复制</button>
+      </div>
+      <div class="row">
+        <span><Icon name="chat" />微信 {wechat}</span>
+        <button data-copy={wechat} aria-label="复制微信号"><Icon name="copy" size={17} />复制</button>
+      </div>
+    </div>
+    <div id="sharing">
+      <p>把我的主页分享给朋友</p>
+      <div class="row">
+        <span>{url}</span>
+        <button data-copy={url} aria-label="复制主页链接"><Icon name="copy" size={17} />复制</button>
+      </div>
+    </div>
+    <div role="status"></div>
+  </dialog>
+  <div role="status"></div>
 </Layout>
+
+<script>
+  const root = document.documentElement;
+  const clock = document.querySelector("time")!;
+  const formatter = new Intl.DateTimeFormat("zh-CN", {
+    timeZone: "Asia/Shanghai", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+  });
+  const tick = () => { clock.textContent = formatter.format(new Date()); };
+  tick();
+  setInterval(tick, 10000);
+
+  function save(key: string, value: string) {
+    try { localStorage.setItem(key, value); } catch {}
+  }
+  const theme = document.querySelector("#theme")!;
+  theme.setAttribute("aria-pressed", String(root.classList.contains("dark")));
+  theme.addEventListener("click", () => {
+    const dark = root.classList.toggle("dark");
+    theme.setAttribute("aria-pressed", String(dark));
+    save("theme", dark ? "dark" : "light");
+  });
+
+  const views = document.querySelectorAll<HTMLButtonElement>("[data-layout]");
+  function showView(view: string) {
+    root.dataset.view = view;
+    views.forEach(button => button.setAttribute("aria-pressed", String(view === button.dataset.layout)));
+  }
+  showView(root.dataset.view || "grid");
+  views.forEach(button => button.addEventListener("click", () => {
+    const view = button.dataset.layout!;
+    showView(view);
+    save("linkView", view);
+  }));
+
+  const dialog = document.querySelector("dialog")!;
+  const details = document.querySelector<HTMLElement>("#details")!;
+  const sharing = document.querySelector<HTMLElement>("#sharing")!;
+  function openPanel(share: boolean) {
+    document.querySelector("#dialog-title")!.textContent = share ? "分享主页" : "联系我";
+    details.hidden = share;
+    sharing.hidden = !share;
+    dialog.showModal();
+  }
+  document.querySelector("#contact")!.addEventListener("click", event => {
+    event.preventDefault();
+    openPanel(false);
+  });
+  document.querySelector("#share")!.addEventListener("click", async () => {
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: document.title, url: document.querySelector<HTMLLinkElement>('link[rel="canonical"]')!.href });
+        return;
+      } catch (error) {
+        if (error instanceof Error && error.name === "AbortError") return;
+      }
+    }
+    openPanel(true);
+  });
+  document.querySelector("#close")!.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", event => {
+    if (event.target !== dialog) return;
+    const { top, right, bottom, left } = dialog.getBoundingClientRect();
+    if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) {
+      dialog.close();
+    }
+  });
+
+  let copyTimeout: number;
+  const clearStatus = () => {
+    document.querySelectorAll('[role="status"]').forEach(status => status.textContent = "");
+  };
+  dialog.addEventListener("close", clearStatus);
+  document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach(button => {
+    button.addEventListener("click", async () => {
+      clearTimeout(copyTimeout);
+      clearStatus();
+      const status = (button.closest("dialog") || document.body).querySelector(':scope > [role="status"]')!;
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy!);
+        status.textContent = "已复制到剪贴板";
+      } catch {
+        status.textContent = "请手动复制 " + button.dataset.copy;
+      }
+      copyTimeout = window.setTimeout(clearStatus, 3000);
+    });
+  });
+</script>

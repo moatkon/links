@@ -1,53 +1,56 @@
 ---
 import "../styles/global.css";
-import Footer from "../components/Footer.astro";
 
-export interface Props {
-    title?: string;
-    description?: string;
-    creator?: string;
-    repoLink?: string;
-}
-
-const {
-    title = "Moatkon Links",
-    description = "链接Moatkon",
-    creator = "Moatkon",
-    repoLink = "https://github.com/moatkon/links",
-} = Astro.props;
+const title = "Moatkon 杨润康 | 资深软件工程师 · 独立开发者";
+const description = "我是杨润康（Moatkon），在成都做软件开发。10 年以上后端研发经验，专注高并发系统与 AI 应用。在这里查看我的简历、独立作品 X2Post、技术博客和开源项目。";
+const url = new URL("/", Astro.site).href;
+const image = new URL("/share.jpg", Astro.site).href;
+const profile = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  url, description,
+  mainEntity: {
+    "@type": "Person",
+    name: "杨润康",
+    alternateName: "Moatkon",
+    jobTitle: "资深软件工程师",
+    url: "https://www.moatkon.com/",
+    sameAs: ["https://github.com/moatkon", "https://resume.moatkon.com/", "https://blog.moatkon.com/"],
+  },
+};
 ---
-
 <!doctype html>
-<html lang="en" class="h-full antialiased">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width" />
-        <link rel="icon" type="image/png" href="/moatkon-icon.png" />
-        <meta name="generator" content={Astro.generator} />
-
-        <title>{title}</title>
-        {description && <meta name="description" content={description} />}
-        {creator && <meta name="author" content={creator} />}
-        {repoLink && <meta name="repoLink" content={repoLink} />}
-
-        <!-- Pre-emptive script to avoid flash of incorrect theme -->
-        <script>
-            if (
-                localStorage.theme === "dark" ||
-                (!("theme" in localStorage) &&
-                    window.matchMedia("(prefers-color-scheme: dark)").matches)
-            ) {
-                document.documentElement.classList.add("dark");
-            } else {
-                document.documentElement.classList.remove("dark");
-            }
-        </script>
-    </head>
-
-    <body
-        class="min-h-screen flex flex-col m-0 mx-5 lg:mx-auto bg-zinc-100 dark:bg-zinc-950 text-zinc-800 dark:text-zinc-100"
-    >
-        <slot />
-        <!-- <Footer /> -->
-    </body>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/mark.svg" />
+    <link rel="canonical" href={url} />
+    <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="杨润康 Moatkon" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Moatkon 杨润康的像素空岛，蓝色小屋前坐着程序员和小狗" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(profile)} />
+    <script is:inline>
+      const root = document.documentElement;
+      let dark = matchMedia("(prefers-color-scheme: dark)").matches;
+      try {
+        if (localStorage.theme) dark = localStorage.theme === "dark";
+        if (localStorage.linkView === "list") root.dataset.view = "list";
+      } catch {}
+      root.classList.toggle("dark", dark);
+      root.classList.add("js");
+    </script>
+  </head>
+  <body><slot /></body>
 </html>
